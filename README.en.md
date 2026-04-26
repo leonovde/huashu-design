@@ -1,11 +1,11 @@
-<sub><b>🌐 English</b> · <a href="README.md">中文</a></sub>
+<sub><b>🌐 English</b> · <a href="README.md">Primary README</a></sub>
 
 <div align="center">
 
 # Huashu Design
 
 > *"Type. Hit enter. A finished design lands in your lap."*
-> *「打字。回车。一份能交付的设计。」*
+> *"Type. Press enter. Ship-ready design."*
 
 [![License](https://img.shields.io/badge/License-Personal%20Use%20Only-orange.svg)](LICENSE)
 [![Agent-Agnostic](https://img.shields.io/badge/Agent-Agnostic-blueviolet)](https://skills.sh)
@@ -29,7 +29,7 @@ npx skills add alchaincyf/huashu-design
 
 [See it work](#demo-gallery) · [Install](#install) · [What it does](#what-it-does) · [How it works](#core-mechanics) · [vs. Claude Design](#vs-claude-design)
 
-> 📖 **Note for English readers**: this skill is built by a Chinese-speaking developer. The skill's agent prompts (`SKILL.md`, `references/*.md`) are in Chinese but the agent is bilingual — works fine with English tasks. The demos below are the English parallel versions; the Chinese ones are in the default-named files (see the Chinese [README.md](README.md)).
+> 📖 **Note**: the internal agent prompts (`SKILL.md`, `references/*.md`) are still written in Chinese, but the skill is bilingual and works well with English tasks. This README is the primary English version; `README.en.md` is kept as a mirrored copy.
 
 </div>
 
@@ -90,7 +90,7 @@ No buttons, no panels, no Figma plugin. Agent-agnostic — drops into Claude Cod
 
 ## Demo Gallery
 
-> English parallel versions of the demos. Chinese versions live at the default filenames (see the Chinese README).
+> Demo files now use English in both the default filenames and the `-en` mirror files when present.
 
 ### Design Direction Advisor
 
@@ -235,9 +235,9 @@ This is an 80-point skill, not a 100-point product. For people unwilling to open
 
 ```
 huashu-design/
-├── SKILL.md                 # Main doc (read by agent, Chinese)
-├── README.md                # Chinese README (default)
-├── README.en.md             # English README (this file)
+├── SKILL.md                 # Main doc (agent-facing, mostly Chinese)
+├── README.md                # Primary English README
+├── README.en.md             # Mirrored English README
 ├── assets/                  # Starter Components
 │   ├── animations.jsx       # Stage + Sprite + Easing + interpolate
 │   ├── ios_frame.jsx        # iPhone 15 Pro bezel
@@ -249,7 +249,7 @@ huashu-design/
 │   ├── design_canvas.jsx    # Side-by-side variation display
 │   ├── showcases/           # 24 prebuilt samples (8 scenes × 3 styles)
 │   └── bgm-*.mp3            # 6 scene-specific background tracks
-├── references/              # Drill-down docs by task (Chinese)
+├── references/              # Task-specific reference docs (Chinese)
 │   ├── animation-pitfalls.md
 │   ├── design-styles.md     # 20 design philosophies in detail
 │   ├── slide-decks.md
@@ -301,10 +301,10 @@ Huasheng is an AI-native coder, independent developer, and AI content creator. N
 | Platform | Handle | Link |
 |---|---|---|
 | X / Twitter | @AlchainHust | https://x.com/AlchainHust |
-| WeChat Official Account | 花叔 | Search "花叔" in WeChat |
-| Bilibili | 花叔 | https://space.bilibili.com/14097567 |
-| YouTube | 花叔 | https://www.youtube.com/@Alchain |
-| Xiaohongshu | 花叔 | https://www.xiaohongshu.com/user/profile/5abc6f17e8ac2b109179dfdf |
+| WeChat Official Account | Huashu | Search "Huashu" in WeChat |
+| Bilibili | Huashu | https://space.bilibili.com/14097567 |
+| YouTube | Huashu | https://www.youtube.com/@Alchain |
+| Xiaohongshu | Huashu | https://www.xiaohongshu.com/user/profile/5abc6f17e8ac2b109179dfdf |
 | Official Site | huasheng.ai | https://www.huasheng.ai/ |
 | Developer Hub | bookai.top | https://bookai.top |
 
