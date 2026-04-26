@@ -1,10 +1,10 @@
 # Verification：输出验证流程
 
-一些 design-agent 原生环境（如 Claude.ai Artifacts）有内置的 `fork_verifier_agent` 起 subagent 用 iframe 截图检查。大部分 agent 环境（Claude Code / Codex / Cursor / Trae / 等）里没有这个内置能力——用 Playwright 手动做就能覆盖相同的验证场景。
+一些 design-agent 原生环境（如 Claude.ai Artifacts）has内置的 `fork_verifier_agent` 起 subagent use iframe 截图检查。大部分 agent 环境（Claude Code / Codex / Cursor / Trae / 等）里没has这count内置能力——use Playwright 手动做就能covering相同的验证scenario。
 
-## 验证清单
+## 验证清single
 
-每次产出HTML后，按这个清单做一遍：
+每times产出HTML后，按这count清single做一遍：
 
 ### 1. 浏览器渲染检查（必做）
 
@@ -14,27 +14,27 @@
 open -a "Google Chrome" "/path/to/your/design.html"
 ```
 
-或者用Playwright截图（下一节）。
+or者usePlaywright截图（下一节）。
 
-### 2. 控制台错误检查
+### 2. 控制台Wrong检查
 
-HTML文件里最常见的问题是JS报错导致白屏。用Playwright跑一遍：
+HTMLFile里最常见的问题是JS报错导致白屏。usePlaywright跑一遍：
 
 ```bash
 python ~/.claude/skills/claude-design/scripts/verify.py path/to/design.html
 ```
 
-这个脚本会：
-1. 用headless chromium打开HTML
+这count脚本会：
+1. useheadless chromium打开HTML
 2. 截图保存到项目目录
-3. 抓取控制台错误
+3. 抓取控制台Wrong
 4. 报告status
 
-详见`scripts/verify.py`。
+See also`scripts/verify.py`。
 
-### 3. 多视口检查
+### 3. multiple视口检查
 
-如果是响应式设计，抓多个viewport：
+如果是响应式设计，抓multiplecountviewport：
 
 ```bash
 python verify.py design.html --viewports 1920x1080,1440x900,768x1024,375x667
@@ -42,7 +42,7 @@ python verify.py design.html --viewports 1920x1080,1440x900,768x1024,375x667
 
 ### 4. 交互检查
 
-Tweaks、动画、按钮切换——默认的静态截图看不到。**建议让用户自己开浏览器点一遍**，或者用Playwright录屏：
+Tweaks、动画、按钮switch——默认的静态截图看不到。**建议让use户自己开浏览器点一遍**，or者usePlaywright录屏：
 
 ```python
 page.video.record('interaction.mp4')
@@ -56,11 +56,11 @@ Deck类HTML，一张张截：
 python verify.py deck.html --slides 10  # 截前10张
 ```
 
-生成 `deck-slide-01.png`、`deck-slide-02.png`... 方便快速浏览。
+generated `deck-slide-01.png`、`deck-slide-02.png`... 方便fast浏览。
 
 ## Playwright Setup
 
-首次使用需要：
+首times使use需要：
 
 ```bash
 # 如果还没装
@@ -72,7 +72,7 @@ pip install playwright
 playwright install chromium
 ```
 
-如果用户已经全局安装 Playwright，直接用即可。
+如果use户已经全局安装 Playwright，directlyuse即可。
 
 ## 截图最佳实践
 
@@ -108,52 +108,52 @@ page.wait_for_timeout(2000)  # 等2秒让动画settle
 page.screenshot(...)
 ```
 
-## 把截图发给用户
+## 把截图发给use户
 
-### 本地截图直接打开
+### 本地截图directly打开
 
 ```bash
 open screenshot.png
 ```
 
-用户会在自己的 Preview/Figma/VSCode/浏览器 里看。
+use户会在自己的 Preview/Figma/VSCode/浏览器 里看。
 
-### 上传图床分享链接
+### 上传图床分享link
 
-如果需要给远程协作者看（比如 Slack/飞书/微信），让用户用自己的图床工具或 MCP 上传：
+如果需要给远程协作者看（比如 Slack/飞书/微信），让use户use自己的图床工具or MCP 上传：
 
 ```bash
 python ~/Documents/写作/tools/upload_image.py screenshot.png
 ```
 
-返回ImgBB的永久链接，可以粘贴到任何地方。
+返回ImgBB的永久link，可以粘贴到任何地方。
 
 ## 验证出错时
 
 ### 页面白屏
 
-控制台一定有错。先检查：
+控制台一定has错。先检查：
 
 1. React+Babel script tag的integrity hash对不对（见`react-setup.md`）
 2. 是不是`const styles = {...}`命名冲突
-3. 跨文件的组件有没有export到`window`
-4. JSX语法错误（babel.min.js不报错，换babel.js非压缩版）
+3. 跨File的组件has没hasexport到`window`
+4. JSX语法Wrong（babel.min.js不报错，换babel.js非压缩版）
 
 ### 动画卡
 
-- 用Chrome DevTools Performance tab录一段
+- useChrome DevTools Performance tab录一段
 - 找layout thrashing（频繁的reflow）
-- 动效优先用`transform`和`opacity`（GPU加速）
+- 动效优先use`transform`和`opacity`（GPU加速）
 
 ### 字体不对
 
 - 检查`@font-face`的url是否可访问
 - 检查fallback字体
-- 中文字体加载慢：先显示fallback，加载完再切换
+- 中文字体加载慢：先显示fallback，加载完再switch
 
 ### 布局错位
 
-- 检查`box-sizing: border-box`是否全局应用
+- 检查`box-sizing: border-box`是否全局应use
 - 检查`*  margin: 0; padding: 0`reset
 - Chrome DevTools里打开gridlines看实际布局
 
@@ -161,15 +161,15 @@ python ~/Documents/写作/tools/upload_image.py screenshot.png
 
 **永远要自己过一遍**。AI写代码时经常出现：
 
-- 看起来对但interaction有bug
-- 静态截图好但scroll时错位
-- 宽屏好看但窄屏崩
+- 看起来对但interactionhasbug
+- 静态截图good但scroll时错位
+- 宽屏good看但窄屏崩
 - Dark mode忘了测
-- Tweaks切换后某些组件没响应
+- Tweaksswitch后某些组件没响应
 
 **最后1分钟的验证可以省1小时的返工**。
 
-## 常用验证脚本命令
+## 常use验证脚本命令
 
 ```bash
 # 基础：打开+截图+抓错
