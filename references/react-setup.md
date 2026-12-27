@@ -1,10 +1,10 @@
-# React + Babel 项目规范
+# React + Babel Project Standards
 
-用HTML+React+Babel做原型时必须遵守的技术规范。不遵守会炸。
+Technical standards that must be followed when prototyping with HTML+React+Babel。Non-compliance will break。
 
-## Pinned Script Tags（必须用这些版本）
+## Pinned Script Tags（Must Use These Versions）
 
-在HTML的`<head>`里放这三个script tag，用**固定版本+integrity hash**：
+在HTML的`<head>`里放这三countscript tag，use**固定Version+integrity hash**：
 
 ```html
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
@@ -12,11 +12,11 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 ```
 
-**不要**用`react@18`或`react@latest`这种unpinned版本——会出现版本漂移/缓存问题。
+**不要**use`react@18`or`react@latest`这种unpinnedVersion——会出现Version漂移/缓存问题。
 
-**不要**省略`integrity`——CDN一旦被劫持或篡改，这是防线。
+**不要**省略`integrity`——CDN一旦被劫持or篡改，这是防线。
 
-## 文件结构
+## File Structure
 
 ```
 项目名/
@@ -45,13 +45,13 @@ HTML里加载方式：
 </script>
 ```
 
-**不要**用`type="module"`——会和Babel冲突。
+**不要**use`type="module"`——会和Babel冲突。
 
-## 三条不可违反的规矩
+## Three Non-Negotiable Rules
 
-### 规矩1：styles 对象必须用唯一命名
+### Rule1：styles 对象必须use唯一命名
 
-**错误**（多组件时必炸）：
+**Wrong**（multiple组件时必炸）：
 ```jsx
 // components.jsx
 const styles = { button: {...}, card: {...} };
@@ -60,7 +60,7 @@ const styles = { button: {...}, card: {...} };
 const styles = { container: {...}, header: {...} };
 ```
 
-**正确**：每个组件文件的styles用唯一前缀。
+**Correct**：每count组件File的stylesuse唯一前缀。
 
 ```jsx
 // terminal.jsx
@@ -76,18 +76,18 @@ const sidebarStyles = {
 };
 ```
 
-**或者用inline styles**（小组件推荐）：
+**or者useinline styles**（小组件推荐）：
 ```jsx
 <div style={{ padding: 16, background: '#111' }}>...</div>
 ```
 
-这条是**非协商**的。每次写`const styles = {...}`都必须replace成specific命名，否则多组件加载时全栈报错。
+这条是**Non-Negotiable**的。每times写`const styles = {...}`都必须replace成specific命名，否则multiple组件加载时全栈报错。
 
-### 规矩2：Scope 不共享，需手动export
+### Rule2：Scope 不共享，需手动export
 
-**关键认知**：每个`<script type="text/babel">`被Babel独立编译，它们之间**scope不通**。`components.jsx`里定义的`Terminal`组件，在`pages.jsx`里**默认是undefined**。
+**关键认知**：每count`<script type="text/babel">`被Babel独立编译，它们之间**scope不通**。`components.jsx`里定义的`Terminal`组件，在`pages.jsx`里**默认是undefined**。
 
-**解决方式**：在每个组件文件末尾，把要共享的组件/工具export到`window`：
+**解决方式**：在每count组件File末尾，把要共享的组件/工具export到`window`：
 
 ```jsx
 // components.jsx 末尾
@@ -101,13 +101,13 @@ Object.assign(window, {
 });
 ```
 
-然后`pages.jsx`就能直接用`<Terminal />`，因为JSX会去`window.Terminal`找。
+然后`pages.jsx`就能directlyuse`<Terminal />`，因为JSX会去`window.Terminal`找。
 
-### 规矩3：不要用 scrollIntoView
+### Rule3：不要use scrollIntoView
 
-`scrollIntoView`会把整个HTML容器往上推，搞坏web harness的布局。**永远不要用**。
+`scrollIntoView`会把整countHTMLcontainer往上推，搞坏web harness的布局。**永远不要use**。
 
-替代方案：
+replace方案：
 ```js
 // 滚到容器内某个位置
 container.scrollTop = targetElement.offsetTop;
@@ -121,13 +121,13 @@ container.scrollTo({
 
 ## 调 Claude API（HTML内）
 
-部分原生 design-agent 环境（如 Claude.ai Artifacts）有免配置的 `window.claude.complete`，但大部分 agent 环境（Claude Code / Codex / Cursor / Trae / etc.）本地里**没有**。
+部分原生 design-agent 环境（如 Claude.ai Artifacts）has免配置的 `window.claude.complete`，但大部分 agent 环境（Claude Code / Codex / Cursor / Trae / etc.）本地里**没has**。
 
-如果你的 HTML 原型需要调用 LLM 做 demo（比如做个聊天 interface），两个选项：
+如果你的 HTML 原型需要调use LLM 做 demo（比如做count聊天 interface），两count选项：
 
-### 选项A：不真调，用mock
+### 选项A：不真调，usemock
 
-Demo场景推荐。写一个假helper，返回预设的response：
+Demoscenario推荐。写一count假helper，返回预设的response：
 ```jsx
 window.claude = {
   async complete(prompt) {
@@ -139,7 +139,7 @@ window.claude = {
 
 ### 选项B：真调Anthropic API
 
-需要API key，用户必须在HTML里填入自己的key才能跑。**永远不要把key硬编码在HTML里**。
+需要API key，use户必须在HTML里填入自己的key才能跑。**永远不要把key硬编码在HTML里**。
 
 ```html
 <input id="api-key" placeholder="粘贴你的Anthropic API key" />
@@ -167,15 +167,15 @@ window.claude = {
 </script>
 ```
 
-**注意**：浏览器直接调Anthropic API会遇到CORS问题。如果用户给你的预览环境不支持CORS bypass，这条路不通。这时候用选项A mock，或者告诉用户需要一个proxy后端。
+**注意**：浏览器directly调Anthropic API会遇到CORS问题。如果use户给你的预览环境不支持CORS bypass，这条路不通。这时候use选项A mock，or者告诉use户需要一countproxy后端。
 
-### 选项 C：用 agent 侧的 LLM 能力生成 mock 数据
+### 选项 C：use agent 侧的 LLM 能力generated mock 数据
 
-如果只是本地演示用，可以在当前 agent 会话里临时调用该 agent 的 LLM 能力（或用户装的 multi-model 类 skill）先生成 mock 响应数据，再硬编码写进 HTML。这样 HTML 运行时完全不依赖任何 API。
+如果只是本地Presentationuse，可以在当前 agent 会话里临时调use该 agent 的 LLM 能力（oruse户装的 multi-model 类 skill）先generated mock 响应数据，再硬编码写进 HTML。这样 HTML 运行时完全不依赖任何 API。
 
 ## 典型 HTML 起手模板
 
-拷贝这个模板作为React原型的骨架：
+拷贝这count模板asReact原型的骨架：
 
 ```html
 <!DOCTYPE html>
@@ -228,24 +228,24 @@ window.claude = {
 
 ## 常见报错及解决
 
-**`styles is not defined` 或 `Cannot read property 'button' of undefined`**
-→ 你在一个文件里定义了`const styles`，另一个文件覆盖了。给每个改成specific命名。
+**`styles is not defined` or `Cannot read property 'button' of undefined`**
+→ 你在一countFile里定义了`const styles`，另一countFilecovering了。给每count改成specific命名。
 
 **`Terminal is not defined`**
-→ 跨文件引用时scope不通。在定义Terminal的文件末尾加`Object.assign(window, {Terminal})`。
+→ 跨File引use时scope不通。在定义Terminal的File末尾加`Object.assign(window, {Terminal})`。
 
-**整个页面白屏，控制台没错误**
-→ 多半是JSX语法错误但Babel没报在控制台。把`babel.min.js`临时换成`babel.js`非压缩版，错误信息更清晰。
+**整count页面白屏，控制台没Wrong**
+→ multiple半是JSX语法Wrong但Babel没报在控制台。把`babel.min.js`临时换成`babel.js`非压缩版，Wrong信息更清晰。
 
 **ReactDOM.createRoot is not a function**
-→ 版本不对。确认用了react-dom@18.3.1（而不是17或其他）。
+→ Version不对。确认use了react-dom@18.3.1（而不是17or其他）。
 
 **`Objects are not valid as a React child`**
-→ 你渲染了一个对象而不是JSX/字符串。通常是`{someObj}`写成了`{someObj.name}`。
+→ 你渲染了一count对象而不是JSX/字符串。通常是`{someObj}`写成了`{someObj.name}`。
 
-## 大项目怎么拆文件
+## 大项目怎么拆File
 
-**>1000行的单文件**难维护。分拆思路：
+**>1000行的singleFile**难维护。分拆思路：
 
 ```
 项目/
@@ -273,4 +273,4 @@ HTML里按顺序加载：
 <script type="text/babel" src="src/app.jsx"></script>
 ```
 
-**每个文件末尾**都要`Object.assign(window, {...})`导出要共享的东西。
+**每countFile末尾**都要`Object.assign(window, {...})`导出要共享的东西。

@@ -1,28 +1,28 @@
-# 可编辑 PPTX 导出：HTML 硬约束 + 尺寸决策 + 常见错误
+# Editable PPTX Export：HTML Hard Constraints + Sizing Decisions + Common Errors
 
-本文档讲的是**用 `scripts/html2pptx.js` + `pptxgenjs` 把 HTML 逐元素翻译成真·可编辑 PowerPoint 文本框**的路径，也是 `export_deck_pptx.mjs` 唯一支持的路径。
+This document covers**use `scripts/html2pptx.js` + `pptxgenjs` 把 HTML 逐元素翻译成真·可编辑 PowerPoint 文本框**的路径，也是 `export_deck_pptx.mjs` 唯一支持的路径。
 
-> **核心前提**：要走这条路，HTML 必须从第一行就按下面 4 条约束写。**不是写完再转**——事后补救会触发 2-3 小时返工（2026-04-20 期权私董会项目实测踩坑）。
+> **Core Premise**：要走这条路，HTML 必须从第一行就按下面 4 条约束写。**不是写完再转**——事后补救会触发 2-3 小时返工（2026-04-20 期权私董会项目实测踩坑）。
 >
-> 视觉自由度优先的场景（动画 / web component / CSS 渐变 / 复杂 SVG）请改走 PDF 路径（`export_deck_pdf.mjs` / `export_deck_stage_pdf.mjs`），**不要**指望 pptx 导出能兼得视觉保真和可编辑——这是 PPTX 文件格式本身的物理约束（见文末「为什么 4 条约束不是 Bug 而是物理约束」）。
+> 视觉自由度优先的scenario（动画 / web component / CSS 渐变 / 复杂 SVG）请改走 PDF 路径（`export_deck_pdf.mjs` / `export_deck_stage_pdf.mjs`），**不要**指望 pptx 导出能兼得视觉保真和可编辑——这是 PPTX File格式本身的物理约束（见文末「Why 4 条约束不是 Bug 而是物理约束」）。
 
 ---
 
-## 画布尺寸：用 960×540pt（LAYOUT_WIDE）
+## Canvas Size：use 960×540pt（LAYOUT_WIDE）
 
-PPTX 单位是 **inch**（物理尺寸），不是 px。决策原则：body 的 computedStyle 尺寸要**匹配 presentation layout 的 inch 尺寸**（±0.1"，由 `html2pptx.js` 的 `validateDimensions` 强制检查）。
+PPTX single位是 **inch**（物理尺寸），不是 px。决策原则：body 的 computedStyle 尺寸要**匹配 presentation layout 的 inch 尺寸**（±0.1"，由 `html2pptx.js` 的 `validateDimensions` 强制检查）。
 
-### 3 个候选尺寸对比
+### 3 countCandidate Size Comparison
 
-| HTML body | 物理尺寸 | 对应 PPT layout | 何时选 |
+| HTML body | 物理尺寸 | 对应 PPT layout | When to Choose |
 |---|---|---|---|
-| **`960pt × 540pt`** | **13.333″ × 7.5″** | **pptxgenjs `LAYOUT_WIDE`** | ✅ **默认推荐**（现代 PowerPoint 16:9 标配） |
-| `720pt × 405pt` | 10″ × 5.625″ | 自定义 | 仅当用户指定「老版 PowerPoint Widescreen」模板时 |
+| **`960pt × 540pt`** | **13.333″ × 7.5″** | **pptxgenjs `LAYOUT_WIDE`** | ✅ **Default Recommendation**（现代 PowerPoint 16:9 标配） |
+| `720pt × 405pt` | 10″ × 5.625″ | 自定义 | 仅当use户指定「老版 PowerPoint Widescreen」模板时 |
 | `1920px × 1080px` | 20″ × 11.25″ | 自定义 | ❌ 非标尺寸，投影后字体显得异常小 |
 
-**别把 HTML 尺寸当分辨率想。** PPTX 是矢量文档，body 尺寸决定的是**物理尺寸**不是清晰度。超大 body（20″×11.25″）不会让文字更清晰——只会让字号 pt 相对画布变小，投影/打印时反而更难看。
+**别把 HTML 尺寸当分辨率想。** PPTX 是矢量文档，body 尺寸决定的是**物理尺寸**不是clarity。超大 body（20″×11.25″）不会让文字更清晰——只会让字号 pt 相对画布变小，投影/打印时反而更难看。
 
-### body 写法三选一（等价）
+### body Three Equivalent Approaches（等价）
 
 ```css
 body { width: 960pt;  height: 540pt; }    /* 最清晰，推荐 */
@@ -39,11 +39,11 @@ pptx.layout = 'LAYOUT_WIDE';  // 13.333 × 7.5 inch, 无需自定义
 
 ---
 
-## 4 条硬约束（违反会直接报错）
+## 4 条Hard Constraints（Violations Will Cause Direct Errors）
 
-`html2pptx.js` 把 HTML 的 DOM 逐元素翻译成 PowerPoint 对象。PowerPoint 的格式约束投射到 HTML 上 = 下面 4 条规则。
+`html2pptx.js` 把 HTML 的 DOM 逐元素翻译成 PowerPoint 对象。PowerPoint 的格式约束投射到 HTML 上 = 下面 4 条Rule。
 
-### 规则 1：DIV 里不能直接写文字 — 必须用 `<p>` 或 `<h1>`-`<h6>` 包裹
+### Rule 1：DIV 里不能directly写文字 — 必须use `<p>` or `<h1>`-`<h6>` 包裹
 
 ```html
 <!-- ❌ 错误：文字直接在 div 里 -->
@@ -54,11 +54,11 @@ pptx.layout = 'LAYOUT_WIDE';  // 13.333 × 7.5 inch, 无需自定义
 <div class="body"><p>新用户是主要驱动力</p></div>
 ```
 
-**为什么**：PowerPoint 文本必须存在 text frame 里，text frame 对应 HTML 的段落级元素（p/h*/li）。裸 `<div>` 在 PPTX 里没有对应的文本容器。
+**Why**：PowerPoint 文本必须存在 text frame 里，text frame 对应 HTML 的段落级元素（p/h*/li）。裸 `<div>` 在 PPTX 里没has对应的文本container。
 
-**也不能用 `<span>` 承载主文字**——span 是行内元素，没法独立对齐成文本框。span 只能**夹在 p/h\* 里**做局部样式（加粗、换色）。
+**Also Cannot Use `<span>` 承载主文字**——span 是行内元素，没法独立对齐成文本框。span 只能**夹在 p/h\* 里**做局部样式（加粗、换色）。
 
-### 规则 2：不支持 CSS 渐变 — 只能用纯色
+### Rule 2：不支持 CSS 渐变 — 只能use纯色
 
 ```css
 /* ❌ 错误 */
@@ -74,9 +74,9 @@ background: #FF6B6B;
 .teal  { background: #4ECDC4; }
 ```
 
-**为什么**：PowerPoint 的 shape fill 只支持 solid/gradient-fill 两种，但 pptxgenjs 的 `fill: { color: ... }` 只映射 solid。渐变走 PowerPoint 原生 gradient 需要另写结构，目前工具链不支持。
+**Why**：PowerPoint 的 shape fill 只支持 solid/gradient-fill 两种，但 pptxgenjs 的 `fill: { color: ... }` 只映射 solid。渐变走 PowerPoint 原生 gradient 需要另写结构，目前工具链不支持。
 
-### 规则 3：背景/边框/阴影只能在 DIV 上，不能在文字标签上
+### Rule 3：背景/边框/阴影只能在 DIV 上，不能在文字标签上
 
 ```html
 <!-- ❌ 错误：<p> 有背景色 -->
@@ -88,9 +88,9 @@ background: #FF6B6B;
 </div>
 ```
 
-**为什么**：PowerPoint 里 shape（方块/圆角矩形）和 text frame 是两个对象。HTML 的 `<p>` 只翻译成 text frame，背景/边框/阴影属于 shape——必须在**包裹 text 的 div** 上写。
+**Why**：PowerPoint 里 shape（方块/圆角矩形）和 text frame 是两count对象。HTML 的 `<p>` 只翻译成 text frame，背景/边框/阴影属于 shape——必须在**包裹 text 的 div** 上写。
 
-### 规则 4：DIV 不能用 `background-image` — 用 `<img>` 标签
+### Rule 4：DIV 不能use `background-image` — use `<img>` 标签
 
 ```html
 <!-- ❌ 错误 -->
@@ -100,13 +100,13 @@ background: #FF6B6B;
 <img src="chart.png" style="position: absolute; left: 50%; top: 20%; width: 300pt; height: 200pt;" />
 ```
 
-**为什么**：`html2pptx.js` 只从 `<img>` 元素提取图片路径，不解析 CSS 的 `background-image` URL。
+**Why**：`html2pptx.js` 只从 `<img>` 元素提取图片路径，不解析 CSS 的 `background-image` URL。
 
 ---
 
 ## Path A HTML 模板骨架
 
-每张 slide 一个独立 HTML 文件，彼此作用域隔离（避开单文件 deck 的 CSS 污染）。
+每张 slide 一count独立 HTML File，彼此作use域隔离（避开singleFile deck 的 CSS 污染）。
 
 ```html
 <!DOCTYPE html>
@@ -165,16 +165,16 @@ background: #FF6B6B;
 
 ---
 
-## 常见错误速查
+## Common Errors速查
 
-| 错误信息 | 原因 | 修复方法 |
+| Wrong信息 | 原因 | 修复方法 |
 |---------|------|---------|
-| `DIV element contains unwrapped text "XXX"` | div 里有裸文字 | 把文字包进 `<p>` 或 `<h1>`-`<h6>` |
-| `CSS gradients are not supported` | 用了 linear/radial-gradient | 改为纯色，或用 flex 子元素分段 |
+| `DIV element contains unwrapped text "XXX"` | div 里has裸文字 | 把文字包进 `<p>` or `<h1>`-`<h6>` |
+| `CSS gradients are not supported` | use了 linear/radial-gradient | 改为纯色，oruse flex 子元素分段 |
 | `Text element <p> has background` | `<p>` 标签加了背景色 | 外套 `<div>` 承载背景，`<p>` 只写文字 |
-| `Background images on DIV elements are not supported` | div 用了 background-image | 改为 `<img>` 标签 |
-| `HTML content overflows body by Xpt vertically` | 内容超出 540pt | 减少内容或缩小字号，或 `overflow: hidden` 截断 |
-| `HTML dimensions don't match presentation layout` | body 尺寸和 pres layout 对不上 | body 用 `960pt × 540pt` 配 `LAYOUT_WIDE`；或 defineLayout 自定义尺寸 |
+| `Background images on DIV elements are not supported` | div use了 background-image | 改为 `<img>` 标签 |
+| `HTML content overflows body by Xpt vertically` | 内容超出 540pt | 减少内容or缩小字号，or `overflow: hidden` 截断 |
+| `HTML dimensions don't match presentation layout` | body 尺寸和 pres layout 对不上 | body use `960pt × 540pt` 配 `LAYOUT_WIDE`；or defineLayout 自定义尺寸 |
 | `Text box "XXX" ends too close to bottom edge` | 大字号 `<p>` 距离 body 底边 < 0.5 inch | 往上挪，留足下边距；PPT 底部本身就会被遮住一部分 |
 
 ---
@@ -194,7 +194,7 @@ background: #FF6B6B;
     └── ...
 ```
 
-### Step 2：写 build.js 调用 `html2pptx.js`
+### Step 2：写 build.js 调use `html2pptx.js`
 
 ```js
 const pptxgen = require('pptxgenjs');
@@ -216,8 +216,8 @@ const html2pptx = require('../scripts/html2pptx.js');  // 本 skill 脚本
 ### Step 3：打开检查
 
 - PowerPoint/Keynote 打开导出 PPTX
-- 双击任意文字应能直接编辑（如果是图片说明第 1 条违反了）
-- 验证 overflow：每页应该在 body 范围内，没有被截
+- 双击任意文字应能directly编辑（如果是图片说明第 1 条违反了）
+- 验证 overflow：每页应该在 body 范围内，没has被截
 
 ---
 
@@ -226,43 +226,43 @@ const html2pptx = require('../scripts/html2pptx.js');  // 本 skill 脚本
 | 需求 | 选什么 |
 |------|------|
 | 同事会改 PPTX 里的文字 / 发给非技术人员继续编辑 | **本文路径**（editable，需从头按 4 条约束写 HTML） |
-| 只是演讲用 / 发存档，不再改 | `export_deck_pdf.mjs`（多文件）或 `export_deck_stage_pdf.mjs`（单文件 deck-stage），出矢量 PDF |
+| 只是演讲use / 发存档，不再改 | `export_deck_pdf.mjs`（multipleFile）or `export_deck_stage_pdf.mjs`（singleFile deck-stage），出矢量 PDF |
 | 视觉自由度优先（动画、web component、CSS 渐变、复杂 SVG），接受不可编辑 | **PDF**（同上）——PDF 既保真又跨平台，比「图片 PPTX」更合适 |
 
-**绝不要在视觉自由写好的 HTML 上硬跑 html2pptx**——实测视觉驱动的 HTML pass 率 < 30%，剩下的逐页改造比重写还慢。这种场景应该出 PDF，不是硬挤 PPTX。
+**绝不要在视觉自由写good的 HTML 上硬跑 html2pptx**——实测视觉驱动的 HTML pass 率 < 30%，剩下的逐页改造比rewrite还慢。这种scenario应该出 PDF，不是硬挤 PPTX。
 
 ---
 
-## Fallback：已有视觉稿但用户坚持要 editable PPTX
+## Fallback：已has视觉稿但use户坚持要 editable PPTX
 
-偶尔会遇到这个场景：你/用户已经写好一份视觉驱动的 HTML（渐变、web component、复杂 SVG 都用上了），本来出 PDF 最合适，但用户明确说「不行，必须是可编辑的 PPTX」。
+偶尔会遇到这countscenario：你/use户已经写good一份视觉驱动的 HTML（渐变、web component、复杂 SVG 都use上了），本来出 PDF 最合适，但use户明确说「不行，必须是可编辑的 PPTX」。
 
-**不要硬跑 `html2pptx` 期待它 pass**——实测视觉驱动 HTML 在 html2pptx 上 pass 率 <30%，剩下 70% 会报错或走样。正确的 fallback 是：
+**不要硬跑 `html2pptx` 期待它 pass**——实测视觉驱动 HTML 在 html2pptx 上 pass 率 <30%，剩下 70% 会报错or走样。Correct的 fallback 是：
 
 ### Step 1 · 先告知局限性（透明沟通）
 
-一句话跟用户说清三件事：
+一句话跟use户说清三件事：
 
-> 「你现在的 HTML 用了 [具体列出：渐变 / web component / 复杂 SVG / ...]，直接转 editable PPTX 会 fail。我有两个方案：
-> - A. **出 PDF**（推荐）——视觉 100% 保留，接收方能看能印但不能改文字
-> - B. **以视觉稿为蓝本，重写一版 editable HTML**（保留色彩/布局/文案的设计决策，但按 4 条硬约束重新组织 HTML 结构，**牺牲**渐变、web component、复杂 SVG 等视觉能力）→ 再导出 editable PPTX
+> 「你现在的 HTML use了 [具体列出：渐变 / web component / 复杂 SVG / ...]，directly转 editable PPTX 会 fail。我has两count方案：
+> - A. **出 PDF**（推荐）——视觉 100% retained，接收方能看能印但不能改文字
+> - B. **以视觉稿为蓝本，rewrite一版 editable HTML**（retained色彩/布局/文案的设计决策，但按 4 条Hard Constraints重新组织 HTML 结构，**牺牲**渐变、web component、复杂 SVG 等视觉能力）→ 再导出 editable PPTX
 >
-> 你选哪个？」
+> 你选哪count？」
 
-不要把 B 方案说得云淡风轻——明确告知**会丢失什么**。让用户做取舍。
+不要把 B 方案说得云淡风轻——明确告知**会丢失什么**。让use户做取舍。
 
-### Step 2 · 如果用户选 B：AI 主动改写，不要求用户自己写
+### Step 2 · 如果use户选 B：AI 主动改写，不要求use户自己写
 
-这里的 doctrine 是：**用户给的是设计意图，你负责翻译成合规实现**。不是让用户去学 4 条硬约束然后自己重写。
+这里的 doctrine 是：**use户给的是设计意图，你负责翻译成合规实现**。不是让use户去学 4 条Hard Constraints然后自己rewrite。
 
 改写时的遵循原则：
-- **保留**：色彩系统（主色/辅色/中性色）、信息层级（标题/副标题/正文/注解）、核心文案、layout 骨架（上中下 / 左右分栏 / 网格）、页面节奏
-- **降级**：CSS 渐变 → 纯色或 flex 分段、web component → 段落级 HTML、复杂 SVG → 简化的 `<img>` 或纯色几何、阴影 → 删除或降为极弱、自定义字体 → 向系统字体靠齐
-- **重写**：裸文字 → 包进 `<p>` / `<h*>`、`background-image` → `<img>` 标签、`<p>` 上的背景边框 → 外层 div 承载
+- **retained**：色彩系统（主色/辅色/中性色）、信息层级（标题/副标题/正文/注解）、核心文案、layout 骨架（上中下 / 左右分栏 / 网格）、页面节奏
+- **降级**：CSS 渐变 → 纯色or flex 分段、web component → 段落级 HTML、复杂 SVG → 简化的 `<img>` or纯色几何、阴影 → 删除or降为极弱、自定义字体 → 向系统字体靠齐
+- **rewrite**：裸文字 → 包进 `<p>` / `<h*>`、`background-image` → `<img>` 标签、`<p>` 上的背景边框 → 外层 div 承载
 
-### Step 3 · 产出对照清单（透明交付）
+### Step 3 · 产出对照清single（透明交付）
 
-改写完成后给用户一份 before/after 对照，让他知道哪些视觉细节被简化了：
+改写complete后给use户一份 before/after 对照，让他知道哪些视觉细节被简化了：
 
 ```
 原设计 → editable 版调整
@@ -275,27 +275,27 @@ const html2pptx = require('../scripts/html2pptx.js');  // 本 skill 脚本
 ### Step 4 · 导出 & 双格式交付
 
 - `editable` 版 HTML → 跑 `scripts/export_deck_pptx.mjs` 出可编辑 PPTX
-- **建议同时保留**原视觉稿 → 跑 `scripts/export_deck_pdf.mjs` 出高保真 PDF
-- 双格式交付给用户：视觉稿的 PDF + 可编辑的 PPTX，各司其职
+- **建议同时retained**原视觉稿 → 跑 `scripts/export_deck_pdf.mjs` 出高保真 PDF
+- 双格式交付给use户：视觉稿的 PDF + 可编辑的 PPTX，各司其职
 
-### 什么情况下直接拒绝 B 方案
+### 什么情况下directly拒绝 B 方案
 
-个别场景下改写代价过高，应该劝用户放弃 editable PPTX：
-- HTML 核心价值是动画或交互（改写后只剩静态首帧，信息量损失 50%+）
+count别scenario下改写代价过高，应该劝use户放弃 editable PPTX：
+- HTML 核心价值是动画or交互（改写后只剩静态首帧，信息量损失 50%+）
 - 页数 > 30，改写成本超过 2 小时
 - 视觉设计深度依赖精确 SVG / 自定义 filter（改写后和原图几乎无关）
 
-此时告诉用户：「这个 deck 改写代价过高，建议出 PDF 而不是 PPTX。如果接收方确实要 pptx 格式，就接受视觉会大幅朴素化——要不要换成 PDF？」
+此时告诉use户：「这count deck 改写代价过高，建议出 PDF 而不是 PPTX。如果接收方确实要 pptx 格式，就接受视觉会大幅朴素化——要不要换成 PDF？」
 
 ---
 
-## 为什么 4 条约束不是 Bug 而是物理约束
+## Why 4 条约束不是 Bug 而是物理约束
 
-这 4 条不是 `html2pptx.js` 作者偷懒——它们是 **PowerPoint 文件格式（OOXML）本身的约束**投射到 HTML 上的结果：
+这 4 条不是 `html2pptx.js` 作者偷懒——它们是 **PowerPoint File格式（OOXML）本身的约束**投射到 HTML 上的结果：
 
 - PPTX 里文字必须在 text frame（`<a:txBody>`），对应段落级 HTML 元素
-- PPTX 的 shape 和 text frame 是两个对象，无法在同一 element 上同时画背景和写文字
-- PPTX 的 shape fill 对 gradient 支持有限（仅某些 preset gradients，不支持 CSS 任意角度渐变）
-- PPTX 的 picture 对象必须引用真实图片文件，不是 CSS 属性
+- PPTX 的 shape 和 text frame 是两count对象，无法在同一 element 上同时画背景和写文字
+- PPTX 的 shape fill 对 gradient 支持has限（仅某些 preset gradients，不支持 CSS 任意角度渐变）
+- PPTX 的 picture 对象必须引use真实图片File，不是 CSS 属性
 
 理解这点后，**不要期待工具变聪明** —— 是 HTML 写法要适配 PPTX 格式，不是反过来。

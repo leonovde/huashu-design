@@ -1,16 +1,16 @@
 # Tweaks：设计变体实时调参
 
-Tweaks是这个skill里很核心的能力——让用户不改代码就能实时切换variations/调整参数。
+Tweaks是这countskill里很核心的能力——让use户不改代码就能实时switchvariations/调整参数。
 
-**跨 agent 环境适配**：某些 design-agent 原生环境（如 Claude.ai Artifacts）依赖 host 的 postMessage 把 tweak 值回写源码做持久化。本 skill 采用**纯前端 localStorage 方案**——效果一致（刷新保留状态），但持久化发生在浏览器 localStorage 而不是源码文件。这个方案在任何 agent 环境（Claude Code / Codex / Cursor / Trae / etc.）都能工作。
+**跨 agent 环境适配**：某些 design-agent 原生环境（如 Claude.ai Artifacts）依赖 host 的 postMessage 把 tweak 值回写源码做持久化。本 skill 采use**纯前端 localStorage 方案**——effect一致（刷新retainedstate），但持久化发生在浏览器 localStorage 而不是源码File。这count方案在任何 agent 环境（Claude Code / Codex / Cursor / Trae / etc.）都能工作。
 
 ## 何时加 Tweaks
 
-- 用户明确要求"能调参"/"多个版本切换"
-- 设计有多个variations需要对比时
-- 用户没明说，但你主观判断**加几个有启发性的tweaks能帮用户看到可能性**
+- use户明确要求"能调参"/"multiplecountVersionswitch"
+- 设计hasmultiplecountvariations需要对比时
+- use户没明说，但你主观判断**加几counthas启发性的tweaks能帮use户看到可能性**
 
-默认推荐：**每个设计都加2-3个tweaks**（颜色主题/字号/layout变体）即使用户没要求——让用户看到可能性空间是设计服务的一部分。
+Default Recommendation：**每count设计都加2-3counttweaks**（颜色主题/字号/layout变体）即使use户没要求——让use户看到可能性空间是设计服务的一部分。
 
 ## 实现方式（纯前端版）
 
@@ -174,9 +174,9 @@ function TweaksPanel() {
 }
 ```
 
-### 应用Tweaks
+### 应useTweaks
 
-在主组件里用Tweaks：
+在主组件里useTweaks：
 
 ```jsx
 function App() {
@@ -196,7 +196,7 @@ function App() {
 }
 ```
 
-CSS里用变量：
+CSS里use变量：
 
 ```css
 button.cta {
@@ -210,7 +210,7 @@ button.cta {
 
 给不同类型的设计加什么tweaks：
 
-### 通用
+### 通use
 - 主色（color picker）
 - 字号（slider 12-24px）
 - 字型（select：display font vs body font）
@@ -226,7 +226,7 @@ button.cta {
 - 布局变体（layout A / B / C）
 - 交互速度（animation speed 0.5x-2x）
 - 数据量（mock数据条数 5/20/100）
-- 状态（empty/loading/success/error）
+- state（empty/loading/success/error）
 
 ### 动画
 - 速度（0.5x-2x）
@@ -234,31 +234,31 @@ button.cta {
 - Easing（linear/easeOut/spring）
 
 ### Landing page
-- Hero风格（image/gradient/pattern/solid）
+- Herostyle（image/gradient/pattern/solid）
 - CTA文案（几种变体）
 - 结构（single column / two column / sidebar）
 
 ## Tweaks设计原则
 
-### 1. 有意义的选项，不是折腾人的
+### 1. has意义的选项，不是折腾人的
 
-每个tweak必须展示**真实的设计选项**。别加那种谁都不会真切换的tweak（比如border-radius 0-50px的slider——用户调完发现所有中间值都丑）。
+每counttweak必须展示**真实的设计选项**。别加那种谁都不会真switch的tweak（比如border-radius 0-50px的slider——use户调完发现所has中间值都丑）。
 
-好的tweak暴露**离散的、有思考的variations**：
-- "圆角风格"：无圆角 / 微圆角 / 大圆角（三个选项）
+good的tweak暴露**离散的、has思考的variations**：
+- "圆角style"：无圆角 / 微圆角 / 大圆角（三count选项）
 - 不是："圆角"：0-50px slider
 
-### 2. 少即是多
+### 2. 少即是multiple
 
-一个设计的Tweaks面板**最多5-6个**选项。再多就变成"配置页面"，失去了快速探索variations的意义。
+一count设计的Tweaks面板**最multiple5-6count**选项。再multiple就变成"配置页面"，失去了fast探索variations的意义。
 
-### 3. 默认值是完成设计
+### 3. 默认值是complete设计
 
-Tweaks是**锦上添花**。默认值必须本身就是一个完整、可发布的设计。用户关闭Tweaks面板后看到的就是产出。
+Tweaks是**锦上添花**。默认值必须本身就是一count完整、可发布的设计。use户关闭Tweaks面板后看到的就是产出。
 
 ### 4. 合理分组
 
-选项多时分组显示：
+选项multiple时分组显示：
 
 ```
 ---- 视觉 ----
@@ -273,7 +273,7 @@ Tweaks是**锦上添花**。默认值必须本身就是一个完整、可发布�
 
 ## 向前兼容源码级持久化 host
 
-如果你以后想把设计上传到支持源码级 tweaks（如 Claude.ai Artifacts）的环境也能跑，保留 **EDITMODE 标记块**：
+如果你以后想把设计上传到支持源码级 tweaks（如 Claude.ai Artifacts）的环境也能跑，retained **EDITMODE 标记块**：
 
 ```jsx
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
@@ -284,20 +284,20 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 }/*EDITMODE-END*/;
 ```
 
-标记块在 localStorage 方案里**无作用**（只是个普通注释），但在支持源码回写的 host 里会被读取，实现源码级持久化。加上这个对当前环境无害，同时保持向前兼容。
+标记块在 localStorage 方案里**无作use**（只是count普通注释），但在支持源码回写的 host 里会被读取，实现源码级持久化。加上这count对当前环境无害，同时保持向前兼容。
 
 ## 常见问题
 
 **Tweaks面板挡住设计内容**
-→ 让它可关闭。默认关闭，显示一个小按钮，用户点了才展开。
+→ 让它可关闭。默认关闭，显示一count小按钮，use户点了才展开。
 
-**用户切换tweaks后还要重复设置**
-→ 已经用localStorage。如果刷新后不持久，检查localStorage是否可用（无痕模式会失败，要catch）。
+**use户switchtweaks后还要重复设置**
+→ 已经uselocalStorage。如果刷新后不持久，检查localStorage是否可use（无痕模式会failure，要catch）。
 
-**多个HTML页面想共享tweaks**
+**multiplecountHTML页面想共享tweaks**
 → 给localStorage key加project name：`design-tweaks-[projectName]`。
 
-**我想让tweak之间有联动关系**
+**我想让tweak之间has联动关系**
 → 在`update`里加逻辑：
 
 ```jsx

@@ -1,115 +1,120 @@
-# Design Philosophy Showcases — 样例资产索引
+# Design Philosophy Showcases — Sample Asset Index
 
-> 8 种场景 × 3 种风格 = 24 个预制设计样例
-> 用于 Phase 3 推荐设计方向时，直接展示「这个风格做出来长什么样」
+> 8 scenes × 3 styles = 24 prebuilt design samples
+> Use these in Phase 3 when recommending design directions, so users can immediately see what a style actually looks like.
 
-## 风格说明
+## Style Guide
 
-| 代号 | 流派 | 风格名称 | 视觉气质 |
-|------|------|---------|---------|
-| **Pentagram** | 信息建筑派 | Pentagram / Michael Bierut | 黑白克制、瑞士网格、强字体层级、#E63946红色强调 |
-| **Build** | 极简主义派 | Build Studio | 奢侈品级留白(70%+)、微妙字重(200-600)、#D4A574暖金、精致 |
-| **Takram** | 东方哲学派 | Takram | 柔和科技感、自然色(米色/灰/绿)、圆角、图表如艺术 |
+| Code | School | Style Name | Visual Character |
+|------|--------|------------|------------------|
+| **Pentagram** | Information Architecture | Pentagram / Michael Bierut | restrained black-and-white, Swiss grids, strong type hierarchy, #E63946 red accents |
+| **Build** | Minimalism | Build Studio | luxury-level whitespace (70%+), subtle weight shifts (200–600), #D4A574 warm gold, refined finish |
+| **Takram** | Eastern Philosophy | Takram | soft-tech atmosphere, natural colors (beige / gray / green), rounded corners, charts treated like art |
 
-## 场景速查表
+## Scene Lookup Table
 
-### 内容设计场景
+### Content Design Scenes
 
-| # | 场景 | 规格 | Pentagram | Build | Takram |
-|---|------|------|-----------|-------|--------|
-| 1 | 公众号封面 | 1200×510 | `cover/cover-pentagram` | `cover/cover-build` | `cover/cover-takram` |
-| 2 | PPT数据页 | 1920×1080 | `ppt/ppt-pentagram` | `ppt/ppt-build` | `ppt/ppt-takram` |
-| 3 | 竖版信息图 | 1080×1920 | `infographic/infographic-pentagram` | `infographic/infographic-build` | `infographic/infographic-takram` |
+| # | Scene | Spec | Pentagram | Build | Takram |
+|---|-------|------|-----------|-------|--------|
+| 1 | WeChat cover | 1200×510 | `cover/cover-pentagram` | `cover/cover-build` | `cover/cover-takram` |
+| 2 | PPT data slide | 1920×1080 | `ppt/ppt-pentagram` | `ppt/ppt-build` | `ppt/ppt-takram` |
+| 3 | Vertical infographic | 1080×1920 | `infographic/infographic-pentagram` | `infographic/infographic-build` | `infographic/infographic-takram` |
 
-### 网站设计场景
+### Website Design Scenes
 
-| # | 场景 | 规格 | Pentagram | Build | Takram |
-|---|------|------|-----------|-------|--------|
-| 4 | 个人主页 | 1440×900 | `website-homepage/homepage-pentagram` | `website-homepage/homepage-build` | `website-homepage/homepage-takram` |
-| 5 | AI导航站 | 1440×900 | `website-ai-nav/ainav-pentagram` | `website-ai-nav/ainav-build` | `website-ai-nav/ainav-takram` |
-| 6 | AI写作工具 | 1440×900 | `website-ai-writing/aiwriting-pentagram` | `website-ai-writing/aiwriting-build` | `website-ai-writing/aiwriting-takram` |
-| 7 | SaaS落地页 | 1440×900 | `website-saas/saas-pentagram` | `website-saas/saas-build` | `website-saas/saas-takram` |
-| 8 | 开发者文档 | 1440×900 | `website-devdocs/devdocs-pentagram` | `website-devdocs/devdocs-build` | `website-devdocs/devdocs-takram` |
+| # | Scene | Spec | Pentagram | Build | Takram |
+|---|-------|------|-----------|-------|--------|
+| 4 | Personal homepage | 1440×900 | `website-homepage/homepage-pentagram` | `website-homepage/homepage-build` | `website-homepage/homepage-takram` |
+| 5 | AI directory | 1440×900 | `website-ai-nav/ainav-pentagram` | `website-ai-nav/ainav-build` | `website-ai-nav/ainav-takram` |
+| 6 | AI writing tool | 1440×900 | `website-ai-writing/aiwriting-pentagram` | `website-ai-writing/aiwriting-build` | `website-ai-writing/aiwriting-takram` |
+| 7 | SaaS landing page | 1440×900 | `website-saas/saas-pentagram` | `website-saas/saas-build` | `website-saas/saas-takram` |
+| 8 | Developer docs | 1440×900 | `website-devdocs/devdocs-pentagram` | `website-devdocs/devdocs-build` | `website-devdocs/devdocs-takram` |
 
-> 每个条目同时有 `.html`（源码）和 `.png`（截图）两个文件
+> Each entry ships with both `.html` (source) and `.png` (screenshot) files.
 
-## 使用说明
+## Usage Notes
 
-### Phase 3 推荐时引用
-推荐设计方向后，可展示对应场景的预制截图：
+### Referencing Samples in Phase 3
+
+After recommending a direction, show the matching prebuilt screenshot for that scene:
+
 ```
-「这是 Pentagram 风格做公众号封面的效果 → [展示 cover/cover-pentagram.png]」
-「Takram 风格做 PPT 数据页是这种感觉 → [展示 ppt/ppt-takram.png]」
+"This is what a Pentagram-style WeChat cover looks like → [show cover/cover-pentagram.png]"
+"This is the feel of a Takram-style PPT data slide → [show ppt/ppt-takram.png]"
 ```
 
-### 场景匹配优先级
-1. 用户需求的场景有精确匹配 → 直接展示对应场景
-2. 无精确匹配但类型相近 → 展示最近似的场景（如「产品官网」→ 展示 SaaS 落地页）
-3. 完全不匹配 → 跳过预制样例，直接进 Phase 3.5 现场生成
+### Scene-Matching Priority
 
-### 横向对比展示
-同一场景的 3 个风格适合并排展示，帮助用户直观比较：
-- 「这是同一个公众号封面，分别用 3 种风格实现的效果」
-- 展示顺序：Pentagram（理性克制）→ Build（奢华极简）→ Takram（柔和温暖）
+1. If the user's scene has an exact match → show the matched scene directly
+2. If there is no exact match but a nearby type → show the closest scene (for example, “product site” → show the SaaS landing page)
+3. If nothing matches at all → skip the prebuilt sample and go straight into live generation in Phase 3.5
 
-## 内容详情
+### Side-by-Side Comparison
 
-### 公众号封面（cover/）
-- 内容：Claude Code Agent 工作流 — 8 个并行 Agent 架构
-- Pentagram：巨大红色「8」+ 瑞士网格线 + 数据条
-- Build：超细字重「Agent」悬浮于 70% 留白中 + 暖金细线
-- Takram：8 节点放射状流程图作为艺术品 + 米色底
+The 3 styles for the same scene work well as a horizontal comparison to help users decide visually:
 
-### PPT数据页（ppt/）
-- 内容：GLM-4.7 开源模型 Coding 能力突破（AIME 95.7 / SWE-bench 73.8% / τ²-Bench 87.4）
-- Pentagram：260px「95.7」锚点 + 红/灰/浅灰对比条形图
-- Build：三组 120px 超细数字悬浮 + 暖金渐变对比条
-- Takram：SVG 雷达图 + 三色叠加 + 圆角数据卡片
+- “This is the same WeChat cover executed in three different styles.”
+- Recommended order: Pentagram (rational restraint) → Build (luxury minimalism) → Takram (soft warmth)
 
-### 竖版信息图（infographic/）
-- 内容：AI 记忆系统 CLAUDE.md 从 93KB 优化到 22KB
-- Pentagram：巨大「93→22」数字 + 编号区块 + CSS 数据条
-- Build：极致留白 + 柔影卡片 + 暖金连接线
-- Takram：SVG 环形图 + 有机曲线流程图 + 毛玻璃卡片
+## Scene Details
 
-### 个人主页（website-homepage/）
-- 内容：独立开发者 Alex Chen 的作品集首页
-- Pentagram：112px 大名 + 瑞士网格分栏 + 编辑数字
-- Build：玻璃态导航 + 悬浮统计卡片 + 超细字重
-- Takram：纸质纹理 + 小圆形头像 + 发丝细分隔线 + 不对称布局
+### WeChat Cover (`cover/`)
+- Content: Claude Code Agent workflow — 8-agent parallel architecture
+- Pentagram: giant red “8” + Swiss grid lines + data bars
+- Build: ultra-thin “Agent” floating in 70% whitespace + warm gold rules
+- Takram: 8-node radial workflow diagram as an art piece + beige ground
 
-### AI导航站（website-ai-nav/）
-- 内容：AI Compass — 500+ AI 工具目录
-- Pentagram：方角搜索框 + 编号工具列表 + 大写分类标签
-- Build：圆角搜索框 + 精致白色工具卡片 + 药丸标签
-- Takram：有机错位卡片布局 + 柔和分类标签 + 图表式连接
+### PPT Data Slide (`ppt/`)
+- Content: GLM-4.7 open-source model coding breakthrough (AIME 95.7 / SWE-bench 73.8% / τ²-Bench 87.4)
+- Pentagram: 260px “95.7” anchor + red / gray / light-gray comparison bars
+- Build: three floating 120px ultra-thin numerals + warm-gold comparison bars
+- Takram: SVG radar chart + three-color overlays + rounded data cards
 
-### AI写作工具（website-ai-writing/）
-- 内容：Inkwell — AI 写作助手
-- Pentagram：86px 大标题 + 线框编辑器模型 + 网格特性列
-- Build：漂浮编辑器卡片 + 暖金 CTA + 奢华写作体验
-- Takram：诗意衬线标题 + 有机编辑器 + 流程图
+### Vertical Infographic (`infographic/`)
+- Content: AI memory system CLAUDE.md optimized from 93KB to 22KB
+- Pentagram: giant “93→22” numerals + numbered blocks + CSS data bars
+- Build: extreme whitespace + soft-shadow cards + warm-gold connector lines
+- Takram: SVG ring charts + organic flow curves + frosted cards
 
-### SaaS落地页（website-saas/）
-- 内容：Meridian — 商业智能分析平台
-- Pentagram：黑白分栏 + 结构化仪表盘 + 140px「3x」锚点
-- Build：悬浮仪表盘卡片 + SVG 面积图 + 暖金渐变
-- Takram：圆角柱状图 + 流程节点 + 柔和地球色
+### Personal Homepage (`website-homepage/`)
+- Content: portfolio homepage for indie developer Alex Chen
+- Pentagram: 112px name lockup + Swiss grid columns + editorial numerals
+- Build: glassy navigation + floating stats cards + ultra-thin type
+- Takram: paper texture + small circular avatar + hairline dividers + asymmetrical layout
 
-### 开发者文档（website-devdocs/）
-- 内容：Nexus API — 统一 AI 模型网关
-- Pentagram：左侧导航栏 + 方角代码块 + 红色字符串高亮
-- Build：居中漂浮代码卡片 + 柔影 + 暖金图标
-- Takram：米色代码块 + 流程图连接 + 虚线特性卡片
+### AI Directory (`website-ai-nav/`)
+- Content: AI Compass — a directory of 500+ AI tools
+- Pentagram: square search box + numbered tool list + uppercase category tags
+- Build: rounded search field + refined white tool cards + pill tags
+- Takram: organic staggered card layout + soft category tags + chart-like connectors
 
-## 文件统计
+### AI Writing Tool (`website-ai-writing/`)
+- Content: Inkwell — AI writing assistant
+- Pentagram: 86px headline + wireframe editor motif + gridded feature columns
+- Build: floating editor card + warm-gold CTA + luxury writing atmosphere
+- Takram: poetic serif headline + organic editor treatment + flowchart structure
 
-- HTML 源文件：24 个
-- PNG 截图：24 个
-- 总资产：48 个文件
+### SaaS Landing Page (`website-saas/`)
+- Content: Meridian — business intelligence analytics platform
+- Pentagram: black-and-white split layout + structured dashboard + 140px “3x” anchor
+- Build: floating dashboard cards + SVG area charts + warm-gold gradients
+- Takram: rounded bar charts + process nodes + soft earth-tone palette
+
+### Developer Docs (`website-devdocs/`)
+- Content: Nexus API — unified AI model gateway
+- Pentagram: left-side nav + square-corner code blocks + red string highlighting
+- Build: centered floating code cards + soft shadows + warm-gold icons
+- Takram: beige code blocks + flowchart connectors + dashed feature cards
+
+## File Counts
+
+- HTML source files: 24
+- PNG screenshots: 24
+- Total assets: 48 files
 
 ---
 
-**版本**：v1.0
-**创建日期**：2026-02-13
-**适用于**：design-philosophy skill Phase 3 推荐环节
+**Version**: v1.0
+**Created**: 2026-02-13
+**Used in**: design-philosophy skill Phase 3 recommendation flow
